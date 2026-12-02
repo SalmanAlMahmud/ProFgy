@@ -42,23 +42,24 @@ export function HeroSection() {
               </p>
             </HeroReveal>
 
-            <HeroReveal delay={0.12} className="mt-6">
+            <HeroReveal delay={0.12} className="mt-5 sm:mt-6">
               <h1
                 id="hero-heading"
-                className="max-w-[12ch] text-balance font-heading text-display text-surface-dark-foreground"
+                className="max-w-[12ch] text-balance font-heading text-[clamp(3.25rem,8vw,5.75rem)] leading-[0.95] tracking-[-0.045em] text-surface-dark-foreground"
               >
-                Turn your expertise into{" "}
+                Turn your expertise{" "}
+                <span className="text-soft-lavender/70 lg:block">into</span>{" "}
                 <span className="text-soft-lavender">influence.</span>
               </h1>
             </HeroReveal>
 
-            <HeroReveal delay={0.2} className="mt-7 max-w-xl">
+            <HeroReveal delay={0.2} className="mt-6 max-w-xl">
               <p className="text-body-lg text-soft-lavender">
                 {supportingCopy}
               </p>
             </HeroReveal>
 
-            <HeroReveal delay={0.3} className="mt-9 w-full">
+            <HeroReveal delay={0.3} className="mt-8 w-full">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/pricing"
@@ -83,7 +84,7 @@ export function HeroSection() {
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-body-sm text-soft-lavender/80">
+              <div className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2 text-body-sm text-soft-lavender/80">
                 {microcopy.map((item, index) => (
                   <span key={item} className="inline-flex items-center gap-2">
                     {index > 0 ? (

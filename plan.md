@@ -434,3 +434,72 @@ process, portfolio, pricing, testimonials, FAQ, footer, or backend functionality
 - Animations respect reduced-motion preferences.
 - Lint and production build pass.
 - No subsequent homepage sections or unrelated changes are added.
+
+---
+
+# ProfGy — Part 04 Refinement: Hero Balance and Clarity
+
+## Review Findings
+
+- At large desktop sizes the headline reaches `112px`, producing a four-line
+  composition where `"into"` becomes a short orphan line.
+- The desktop left column is approximately `731px` tall; with the `81px` navbar,
+  bottom microcopy falls below a `768px` laptop viewport.
+- The visual structure works, but `"Personal brand system"`, `"Strategy"`, and
+  `"Content"` can state the offer more directly.
+- Mobile has no horizontal overflow and the visual internals do not overlap text.
+
+## Implementation Tasks
+
+### 1. Headline Wrapping
+
+- Keep four desktop lines.
+- Locally cap the hero display at `clamp(3.25rem, 8vw, 5.75rem)` without changing
+  the global display token.
+- At `lg+`, force `"into"` onto its own line so the stack is deterministic:
+  `Turn your` / `expertise` / `into` / `influence.`
+- Group `"into"` and `"influence."` in the existing soft-lavender palette.
+- Below `lg`, remove the forced block so mobile and tablet retain a natural
+  three-line wrap.
+- Preserve exact headline copy, `text-balance`, and `max-w-[12ch]`.
+
+### 2. Visual Clarity
+
+- Change the top visual label to `"Personal branding"`.
+- Change rows to `"Brand strategy"`, `"Storytelling"`, and `"Content creation"`.
+- Preserve geometry, numbering, tagline lines, floating throughline, vertical rail,
+  rings, palette, and all existing visual treatments.
+- Add no imagery, claims, metrics, or new decorative elements.
+
+### 3. Vertical Rhythm
+
+- Headline spacing: `mt-5 sm:mt-6`.
+- Paragraph spacing: `mt-6`.
+- CTA spacing: `mt-8`.
+- Bottom microcopy spacing: `mt-7`.
+- Keep full-height desktop centering and existing mobile section padding.
+
+### 4. Mobile Fit
+
+- Keep the natural three-line mobile headline.
+- Keep stacked full-width CTAs and the visual below the copy.
+- Verify the headline, buttons, rows, floating panel, and rail at `390px` and `375px`.
+
+### 5. Validation
+
+- Check widths/heights `1440x1000`, `1440x900`, `1366x768`, `1280x800`,
+  `1024x768`, `390x844`, and `375x812`.
+- Confirm no clipped content, stable line counts, unchanged CTA destinations,
+  reduced-motion visibility, no horizontal overflow, and no browser errors.
+- Capture updated desktop and mobile screenshots.
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`; report actual results.
+
+## Definition of Done
+
+- Four-line desktop headline feels deliberate and balanced.
+- Visual labels clearly communicate personal branding, strategy, storytelling,
+  and content creation.
+- Hero content fits common laptop heights without clipping.
+- Mobile layout remains natural and overflow-free.
+- Palette, typography, creative direction, and CTA destinations are unchanged.
+- Lint and production build pass with no new sections or unrelated changes.

@@ -6,7 +6,11 @@ const brandLines = [
   "Create your influence.",
 ] as const;
 
-const brandSystem = ["Strategy", "Storytelling", "Content"] as const;
+const brandSystem = [
+  "Brand strategy",
+  "Storytelling",
+  "Content creation",
+] as const;
 
 export function HeroVisual() {
   return (
@@ -29,7 +33,7 @@ export function HeroVisual() {
         className="absolute left-[9%] top-[7%] flex h-[78%] w-[78%] flex-col rounded-xl border border-white/20 bg-pale-lavender p-5 text-deep-amethyst shadow-elevated sm:p-7"
       >
         <div className="flex items-center justify-between gap-4 text-label font-semibold uppercase tracking-[0.16em] text-royal-purple">
-          <span>Personal brand system</span>
+          <span>Personal branding</span>
           <span className="size-2 rounded-full bg-amethyst" />
         </div>
 
