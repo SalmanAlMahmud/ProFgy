@@ -320,6 +320,22 @@ h6 {
   outline-offset: 3px;
 }
 
+[data-process-stage] {
+  transition:
+    opacity 600ms var(--ease-emphasized),
+    transform 600ms var(--ease-emphasized);
+}
+
+[data-process-stage][data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+[data-process-stage][data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -334,8 +350,13 @@ h6 {
     scroll-behavior: auto !important;
   }
 
-  [data-hero-reveal] {
+  [data-hero-reveal],
+  [data-process-stage] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  [data-process-stage] {
+    transition: none !important;
   }
 }

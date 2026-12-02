@@ -776,3 +776,119 @@ process, portfolio, pricing, testimonials, FAQ, footer, or backend functionality
 - Responsive behavior holds at all requested widths.
 - Hero, Trust, Audience, navbar, and isolated design-system preview remain intact.
 - Lint and production build pass.
+
+# Part 08 — ProfGy Authority Engine / Our Process Section
+
+## Objective
+
+Implement only the ProfGy Authority Engine / Our Process section directly after
+Services. Explain the seven-stage working methodology from discovery through
+continuous optimization without promising guaranteed growth or business
+outcomes.
+
+## Placement
+
+- Homepage order becomes:
+  1. Navbar
+  2. Hero
+  3. Trust & Credibility
+  4. Audience & Problem
+  5. Services
+  6. ProfGy Authority Engine / Our Process
+- Modify the actual route-group homepage at `src/app/(site)/page.tsx`, not
+  `src/app/page.tsx`.
+- Do not build Portfolio, Pricing, Testimonials, FAQ, final CTA, or Footer.
+- `/pricing` and `/contact` remain CTA targets without route pages in Part 08.
+
+## Implementation Tasks
+
+### 1. Components
+
+- Create `src/components/sections/process-section.tsx` as a server component.
+- Create `src/components/sections/process-reveal.tsx` as a small client wrapper
+  for progressive-enhancement scroll reveals.
+- Reuse `Section`, `Container`, `SectionHeading`, `buttonVariants`, Next `Link`,
+  and Lucide icons.
+- Add no dependencies.
+
+### 2. Editorial Introduction
+
+- Use `Section spacing="lg" background="dark"` with
+  `aria-labelledby="process-heading"` and `id="process"`.
+- Eyebrow: `THE PROFGY AUTHORITY ENGINE`.
+- Heading: `A clear process. A stronger personal brand.`
+- Supporting paragraph: `From understanding your identity to refining your
+  digital presence, every stage works together to build a personal brand with
+  direction and purpose.`
+- Include the positioning line `From expertise to influence.` and the supplied
+  supporting paragraph in a bordered editorial panel.
+- Include the sequence: `Discover. Position. Strategize. Create. Distribute.
+  Engage. Optimize.`
+
+### 3. Seven-Stage Timeline
+
+- Implement in this exact order:
+  1. Discover — Understand what makes you valuable.
+  2. Position — Define what makes you different.
+  3. Strategize — Give your brand a clear direction.
+  4. Create — Turn your ideas into meaningful content.
+  5. Distribute — Put your content where your audience is.
+  6. Engage — Build meaningful audience relationships.
+  7. Optimize — Learn, improve and move forward.
+- Use the supplied descriptions and four key activities per stage.
+- Desktop at `xl`: central vertical spine with alternating left/right panels.
+- Below `xl`: single left-aligned vertical rail.
+- Each stage includes a numbered node, stage name, headline, description,
+  activity list, and connector rules.
+- Use square editorial borders, subtle dark panel alternation, and a Pale
+  Lavender final stage panel. Avoid generic rounded SaaS cards.
+- Mark rails, nodes, and connectors `aria-hidden`.
+- Add subtle CSS-only hover emphasis on panel borders and connector rules.
+- Keep all methodology language descriptive; do not guarantee views, leads,
+  followers, revenue, or business results.
+
+### 4. Closing CTA
+
+- Statement: `Every strong personal brand starts with a clear direction.`
+- Supporting text: `Let's build yours with a process designed around your
+  identity, expertise and goals.`
+- Primary CTA: `Explore Our Packages` to `/pricing`.
+- Secondary CTA: `Start a Conversation` to `/contact`.
+- Use existing button variants and link components.
+
+### 5. Motion
+
+- Use `ProcessReveal` to observe `[data-process-stage]` descendants and add
+  reveal state on scroll.
+- Keep content visible without JavaScript and under `prefers-reduced-motion`.
+- Reveal with restrained opacity and vertical translation only; connectors stay
+  static for clarity.
+- Do not add another Framer Motion boundary.
+
+### 6. Homepage Integration
+
+- Import `ProcessSection` in `src/app/(site)/page.tsx`.
+- Render it immediately after `<ServicesSection />`.
+- Do not modify Hero, Trust, Audience, Services, navbar, or design-system
+  preview.
+
+### 7. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`; report actual results.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm five-section order, seven stages, exact copy, activity counts, CTA
+  hrefs, alternating timeline at large widths, single-sided rail below `xl`, no
+  overflow or clipping, reduced-motion behavior, and unchanged prior sections.
+- Confirm `/pricing` and `/contact` remain `404` and `/design-system` stays
+  isolated.
+- Capture desktop, tablet, and mobile screenshots if automation succeeds.
+
+## Definition of Done
+
+- Authority Engine is implemented only, directly after Services.
+- Seven stages read clearly as one connected methodology.
+- Section is visually distinctive while using the Amethyst design system.
+- Responsive behavior holds at all requested widths.
+- Previous sections and the isolated design-system preview remain intact.
+- Lint and production build pass.
