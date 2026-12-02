@@ -117,21 +117,17 @@ export function ProcessSection() {
             <SectionHeading
               eyebrow="THE PROFGY AUTHORITY ENGINE"
               heading="A clear process. A stronger personal brand."
-              description="From understanding your identity to refining your digital presence, every stage works together to build a personal brand with direction and purpose."
+              description="Building a recognizable personal brand takes more than creating content. It requires a clear direction, meaningful storytelling, consistent execution and continuous improvement."
               tone="dark"
               headingId="process-heading"
             />
 
             <div className="border-l-2 border-bright-purple bg-white/[0.04] p-6 sm:p-7">
-              <p className="text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
-                From expertise to influence.
+              <p className="max-w-md text-balance font-heading text-h3 font-bold text-surface-dark-foreground">
+                From expertise{" "}
+                <span className="text-soft-lavender">to influence.</span>
               </p>
-              <p className="mt-4 max-w-prose text-body-sm text-soft-lavender">
-                Building a recognizable personal brand takes more than creating
-                content. It requires a clear direction, meaningful storytelling,
-                consistent execution and continuous improvement.
-              </p>
-              <p className="mt-6 border-t border-white/15 pt-5 font-heading text-h4 text-surface-dark-foreground">
+              <p className="mt-6 border-t border-white/15 pt-5 font-heading text-h4 text-soft-lavender">
                 Discover. Position. Strategize. Create. Distribute. Engage.
                 Optimize.
               </p>

@@ -892,3 +892,190 @@ outcomes.
 - Responsive behavior holds at all requested widths.
 - Previous sections and the isolated design-system preview remain intact.
 - Lint and production build pass.
+
+# Part 08 Refinement — Authority Engine Introduction Emphasis
+
+## Objective
+
+Refine the existing Authority Engine section to match the revised Part 08 brief
+without rebuilding the validated timeline, stage content, animation, or CTAs.
+
+## Changes
+
+### 1. Introduction Copy
+
+- Replace the Process `SectionHeading` description with:
+  `Building a recognizable personal brand takes more than creating content. It
+  requires a clear direction, meaningful storytelling, consistent execution and
+  continuous improvement.`
+- Remove the now-redundant older introduction paragraph from the side panel.
+
+### 2. Highlighted Statement
+
+- Promote `From expertise to influence.` from a small uppercase label into a
+  prominent heading-style statement.
+- Keep the seven-stage sequence below a divider in the same bordered panel.
+- Preserve the Bright Purple left rule and translucent dark panel treatment.
+
+### 3. Preserve Existing Work
+
+- Keep the current richer client-facing stage descriptions. They cover every
+  point in the revised brief and read naturally for website visitors.
+- Keep all seven stage names, headlines, activities, ordering, timeline layout,
+  final Pale Lavender stage, scroll reveal, reduced-motion behavior, and CTAs.
+- Do not modify Hero, Trust, Audience, Services, navbar, or the design-system
+  preview.
+- Do not add dependencies or another Framer Motion boundary.
+
+### 4. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Recheck `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm revised intro copy, highlighted statement styling, seven stages,
+  timeline alignment, no overflow or clipping, reveal/reduced-motion behavior,
+  unchanged previous sections, and CTA hrefs.
+- Recapture desktop, tablet, and mobile screenshots.
+
+## Definition of Done
+
+- Revised introduction and highlighted statement are implemented.
+- Existing Part 08 timeline and content remain intact.
+- Responsive validation and production build pass.
+
+# Part 09 — Portfolio & Creative Work
+
+## Objective
+
+Add a Portfolio section immediately after the Authority Engine. Communicate
+ProfGy's creative capability honestly while the current client project remains in
+progress. Do not fabricate projects, client names, testimonials, metrics, logos,
+screenshots, or completed case studies.
+
+## Scope
+
+- Build only the Portfolio section and its homepage integration.
+- Do not build Pricing, Testimonials, FAQ, a final CTA section, or Footer.
+- Do not create a case-study detail page.
+- Do not modify Hero, Trust, Audience, Services, Process, navbar, or the isolated
+  design-system preview.
+- Do not add dependencies.
+
+## Content
+
+### Introduction
+
+- Eyebrow: `SELECTED WORK & CREATIVE THINKING`
+- Heading: `Ideas deserve to be seen.`
+- Supporting paragraph: `Every personal brand has a story worth telling. We bring
+  together strategic thinking, creative direction and visual storytelling to
+  make that story recognizable.`
+- Statement: `A closer look at how we think, create and build personal brands.`
+- Include a discreet transparency note: `Client work is currently in progress.
+  The panels below represent our creative capabilities, not completed case
+  studies.`
+
+### Capability Presentations
+
+Use these categories in order with the supplied descriptions and focus lists:
+
+1. `CONTENT PRODUCTION` - Professionally crafted video content designed to
+   communicate expertise, personality and ideas. Focus: short-form video
+   content, creative content concepts, professional video production, motion
+   graphics and visual storytelling, platform-specific content formats.
+2. `BRAND STORYTELLING` - Transforming personal experiences, expertise and ideas
+   into meaningful brand narratives. Focus: personal brand narratives, content
+   storytelling, messaging and voice, story structure and hooks, audience
+   connection.
+3. `CREATIVE DIRECTION` - Developing a consistent creative identity that makes a
+   personal brand recognizable. Focus: visual identity direction, content
+   aesthetics, typography and layout direction, creative concept development,
+   brand consistency.
+
+### Closing CTA
+
+- Statement: `Good work starts with a good story.`
+- Supporting text: `Have a story, expertise or vision worth sharing? Let's turn
+  it into a distinctive personal brand.`
+- Primary CTA: `Let's Work Together` to `/contact`.
+- Secondary CTA: `Explore Our Services` to `/services`.
+
+## Design
+
+- Use `Section spacing="lg" background="default"` with `id="work"`,
+  `aria-labelledby="portfolio-heading"`, `scroll-mt-20`, and a bottom hairline.
+- Header: two-column editorial split at `lg`.
+- Transparency note: small bordered band below the introduction.
+- Capability grid:
+  - Mobile: single column.
+  - Tablet: Content Production and Brand Storytelling side by side; Creative
+    Direction full width.
+  - Desktop: 12-column asymmetric grid. Content Production spans 7 columns,
+    Brand Storytelling spans 5 with a downward offset, and Creative Direction
+    spans 10 columns starting at column 3.
+- Use square visual plates and hairline rules rather than generic rounded SaaS
+  cards.
+- Create CSS-only capability compositions because no approved portfolio assets
+  exist:
+  - Content Production: layered frame outlines, play mark, and typographic
+    labels on Deep Amethyst.
+  - Brand Storytelling: oversized quotation mark, narrative rules, and
+    `VOICE / ARC / MEANING` labels on Pale Lavender.
+  - Creative Direction: modular art-direction board with type specimen, color
+    swatches, form studies, and `TYPE / COLOR / FORM / MOTION` labels on Royal
+    Purple.
+- Mark decorative compositions `aria-hidden`.
+- Use restrained CSS-only hover emphasis; no new client component or animation
+  boundary.
+- Use existing Amethyst tokens, `Section`, `Container`, `buttonVariants`, Next
+  `Link`, and Lucide icons.
+
+## Future Case-Study Architecture
+
+Create `src/config/portfolio.ts` with:
+
+- `PortfolioPermissionStatus` of `approved`, `pending`, or `private`.
+- `PortfolioMedia` for approved image/video source, alt text, and optional
+  caption.
+- `PortfolioProject` with slug, title, optional client name, industry, summary,
+  challenge, brand strategy, creative approach, deliverables, media, optional
+  verified results, and permission status.
+- An intentionally empty `portfolioProjects` array.
+
+Do not add example project data. Only approved projects may render in the future.
+
+## Files
+
+- Create `src/components/sections/portfolio-section.tsx`.
+- Create `src/config/portfolio.ts`.
+- Modify `src/app/(site)/page.tsx` to render `PortfolioSection` after
+  `ProcessSection`.
+- Append this plan to `plan.md`.
+
+## Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm:
+  - Six main sections in the correct order.
+  - Three capabilities in the correct order with exact descriptions and five
+    focus items each.
+  - No portfolio images, fabricated projects, client names, metrics,
+    testimonials, awards, or guaranteed results.
+  - Asymmetric desktop layout, balanced tablet composition, and single-column
+    mobile layout.
+  - No horizontal overflow or clipped text.
+  - CTA labels and `/contact` and `/services` destinations.
+  - Previous sections unchanged.
+  - `/design-system` remains isolated.
+  - `/services`, `/contact`, and `/pricing` remain `404`.
+- Capture desktop, tablet, and mobile screenshots.
+
+## Definition of Done
+
+- Portfolio section is implemented only, directly after Process.
+- Creative capability is communicated honestly without fabricated social proof.
+- Future case-study architecture exists but renders nothing until approved work
+  is added.
+- Responsive validation and production build pass.
