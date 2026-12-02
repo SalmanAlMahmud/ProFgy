@@ -31,7 +31,7 @@ const toneClasses: Record<
 export interface SectionHeadingProps
   extends HTMLAttributes<HTMLDivElement> {
   eyebrow?: ReactNode;
-  title: ReactNode;
+  heading: ReactNode;
   description?: ReactNode;
   align?: SectionHeadingAlign;
   tone?: SectionHeadingTone;
@@ -41,7 +41,7 @@ export interface SectionHeadingProps
 
 export function SectionHeading({
   eyebrow,
-  title,
+  heading,
   description,
   align = "left",
   tone = "light",
@@ -79,7 +79,7 @@ export function SectionHeading({
         id={headingId}
         className={cn("max-w-4xl font-heading", levelClasses[Heading], colors.title)}
       >
-        {title}
+        {heading}
       </Heading>
       {description ? (
         <p
