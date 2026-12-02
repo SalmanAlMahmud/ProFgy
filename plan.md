@@ -339,3 +339,98 @@ homepage hero, other homepage sections, pricing, or footer.
 - Existing Part 01 and Part 02 functionality remains intact.
 - Lint and production build pass.
 - No hero, homepage sections, pricing, or footer are added.
+
+---
+
+# ProfGy — Part 04: Homepage Hero Section
+
+## Context
+
+- Parts 01–03 are complete.
+- The homepage route is `src/app/(site)/page.tsx`.
+- The site layout renders the navbar above page content.
+- The design system, isolated preview route, and components must remain intact.
+- Framer Motion, Lucide React, Space Grotesk, and Inter are already installed.
+
+## Scope
+
+Build only the homepage hero section. Do not add trust, services, audience,
+process, portfolio, pricing, testimonials, FAQ, footer, or backend functionality.
+
+## Implementation Tasks
+
+### 1. Chosen Visual Direction
+
+- Deep Amethyst editorial hero using the existing `bg-brand-gradient`.
+- White navbar above, creating premium contrast.
+- Pale Lavender layered panels on the right.
+- Bright Purple and Soft Lavender used sparingly for accents.
+- Original CSS-and-typography visual composition only.
+- No stock imagery, fake profiles, statistics, awards, logos, or results claims.
+
+### 2. Components
+
+- Create `src/components/sections/hero-section.tsx`:
+  - Server component with semantic section and `aria-labelledby`.
+  - Two-column desktop composition.
+  - Uses `Section`, `Container`, and existing button classes.
+- Create `src/components/sections/hero-visual.tsx`:
+  - Server component containing the editorial brand-system composition.
+  - Uses existing tagline fragments and brand concepts.
+  - Marked decorative for assistive technology.
+- Create `src/components/sections/hero-reveal.tsx`:
+  - Client-only Framer Motion wrapper.
+  - One-time entrance animation with configurable delay.
+  - Respects `prefers-reduced-motion`.
+  - Keeps the homepage and hero layout server-rendered.
+
+### 3. Button System
+
+- Add a minimal `inverse` variant to `src/components/ui/button.tsx` for dark
+  sections, avoiding brittle Tailwind class overrides.
+- Use `secondary` styling for the primary hero CTA and `inverse` for the
+  secondary CTA.
+- Use Next.js `Link` with `buttonVariants`; no nested button inside a link.
+
+### 4. Hero Content
+
+- Eyebrow: `PERSONAL BRANDING, REIMAGINED`
+- Headline: `Turn your expertise into influence.`
+- Paragraph: supplied supporting copy only.
+- Primary CTA: `Explore Packages` → `/pricing`
+- Secondary CTA: `See Our Work` → `/work`
+- Supporting microcopy: `Strategy. Storytelling. Content. Influence.`
+
+### 5. Layout and Styling
+
+- Full-height desktop hero accounting for the 80px navbar.
+- Asymmetric messaging/visual grid at desktop and tablet widths.
+- Stacked, content-first layout on mobile.
+- Balanced headline wrapping, comfortable prose width, and responsive CTAs.
+- Controlled glow/gradient accents, subtle border separation, no excessive cards.
+- Right visual contains layered panels, typography, rings, and conceptual labels.
+
+### 6. Animation
+
+- Animate eyebrow, headline, paragraph, CTAs, and visual with short one-time reveals.
+- No looping or distracting motion.
+- Static immediate rendering under reduced motion.
+- Page remains a server component; only the reveal wrapper is client-side.
+
+### 7. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Test widths `1440`, `1280`, `1024`, `768`, `390`, and `375`.
+- Verify CTA destinations, navbar spacing, headline wrapping, overflow, and hero height.
+- Verify animation end state and reduced-motion behavior.
+- Capture desktop and mobile screenshots.
+- Confirm the navbar and isolated design-system preview remain intact.
+
+## Definition of Done
+
+- Homepage renders the existing navbar followed by the new hero only.
+- Hero content and CTA destinations match the supplied copy.
+- Original abstract visual composition is responsive and overflow-free.
+- Animations respect reduced-motion preferences.
+- Lint and production build pass.
+- No subsequent homepage sections or unrelated changes are added.
