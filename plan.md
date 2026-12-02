@@ -503,3 +503,276 @@ process, portfolio, pricing, testimonials, FAQ, footer, or backend functionality
 - Mobile layout remains natural and overflow-free.
 - Palette, typography, creative direction, and CTA destinations are unchanged.
 - Lint and production build pass with no new sections or unrelated changes.
+
+---
+
+# ProfGy — Part 05: Trust & Credibility Section
+
+## Business Context
+
+- ProfGy is emerging and currently has one active client.
+- No completed public case studies, testimonials, awards, statistics, years of
+  experience, client logos, or guaranteed outcomes exist.
+- Trust must be built through positioning, methodology, service quality,
+  transparency, and clear editorial craft.
+
+## Path Note
+
+- The brief references `src/app/page.tsx`, but the live homepage is
+  `src/app/(site)/page.tsx`.
+- Modify the route-group page so the navbar layout remains intact.
+- Do not create a duplicate root homepage.
+
+## Implementation Tasks
+
+### 1. Component
+
+- Create `src/components/sections/trust-section.tsx`.
+- Keep it server-compatible: no `"use client"`, no new dependencies, no motion
+  wrappers.
+- Reuse `Section` and `Container`.
+- Use custom internal editorial markup rather than `SectionHeading` so headings
+  can use Deep Amethyst exactly.
+
+### 2. Editorial Layout
+
+- Use `Section background="lavender" spacing="lg"` with a unique
+  `aria-labelledby="trust-heading"`.
+- Add a subtle top hairline/gradient transition from the dark hero.
+- Use White and Pale Lavender surfaces, Deep Amethyst headings, Bright Purple
+  accents, subtle borders, and generous spacing.
+- Avoid rounded testimonial cards, fake proof, stock imagery, and dense UI.
+
+### 3. Content Hierarchy
+
+- Eyebrow: `BEYOND CONTENT. BUILDING AUTHORITY.`
+- Heading: `Your personal brand deserves more than just content.`
+- Supporting paragraph: supplied copy exactly.
+- Highlight statement: supplied copy exactly, placed in a restrained white
+  editorial panel with a Bright Purple left rule.
+
+### 4. Trust Pillars
+
+- Four approach-only pillars: `Strategy First`, `Storytelling That Connects`,
+  `Consistent Creative Execution`, and `Growth With Purpose`.
+- Use supplied descriptions exactly.
+- Number them `01`–`04`.
+- Desktop: four columns. Tablet: two columns. Mobile: one column.
+- Distinguish pillars with hairlines, numbering, spacing, and typography; do not
+  present them as proof, case studies, or results.
+
+### 5. Brand Statement
+
+- Include: `Your expertise is the foundation. Your story is the connection.
+  Your personal brand is the result.`
+- Place it as a closing editorial band.
+- Use expressive `font-heading` typography with controlled Bright Purple
+  highlighting on `foundation`, `connection`, and `result`.
+
+### 6. Homepage Integration
+
+- Import `TrustSection` in `src/app/(site)/page.tsx`.
+- Render it immediately after `<HeroSection />`.
+- Do not modify the hero, navbar, design-system preview, or any later sections.
+
+### 7. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`; report actual results.
+- Inspect at `1440x900`, `1024x768`, `768x1024`, `390x844`, and `375x812`.
+- Confirm no horizontal overflow or clipped content.
+- Confirm four/two/one column behavior and exact copy.
+- Confirm the hero remains first and unchanged, with CTA destinations still
+  `/pricing` and `/work`.
+- Confirm no browser errors.
+- Capture desktop and mobile screenshots.
+
+## Definition of Done
+
+- Trust section is implemented only, directly below the hero.
+- Section communicates methodology and transparency without fabricated proof.
+- Editorial layout uses existing tokens and avoids generic proof-card patterns.
+- Responsive behavior holds at all requested widths.
+- Hero and isolated design-system preview remain intact.
+- Lint and production build pass.
+
+---
+
+# ProfGy — Part 06: Audience & Problem Section
+
+## Current Integration
+
+- Live homepage: `src/app/(site)/page.tsx`, currently Hero then Trust.
+- Insert the new section immediately after `<TrustSection />`.
+- Keep the page a server component.
+- Trust ends on Pale Lavender with a bottom border; use a White/default
+  background for the Audience section to create clear contrast.
+- `/contact` is currently only a navigation target and has no route page yet.
+  Use the required `/contact` CTA without creating a contact page in Part 06.
+
+## Implementation Tasks
+
+### 1. Component
+
+- Create `src/components/sections/audience-section.tsx`.
+- Keep it server-compatible: no `"use client"`, no new dependencies, no motion
+  wrappers.
+- Reuse `Section`, `Container`, `buttonVariants`, and the existing
+  `lucide-react` arrow icon.
+- Use custom editorial panels rather than the rounded `Card` primitive.
+
+### 2. Editorial Introduction
+
+- Use `Section spacing="lg" background="default"` with a subtle bottom border
+  and `aria-labelledby="audience-heading"`.
+- Eyebrow: `Who we work with`.
+- Heading: `Your expertise deserves to be recognized.`
+- Use a controlled desktop line break before `to be recognized.`
+- Supporting paragraph and supporting statement sit in a secondary column on
+  desktop and stack on mobile.
+- Use Deep Amethyst for the heading and supporting statement; Bright Purple for
+  the eyebrow.
+
+### 3. Audience Panels
+
+- Present all four groups with equal treatment:
+  `Professionals`, `Founders & Entrepreneurs`, `Content Creators`, `Influencers`.
+- Each panel includes supplied headline, challenge, and `How ProfGy helps` copy.
+- Use hairline borders, Pale Lavender-tinted surfaces, clear numbering `01–04`,
+  and Deep Amethyst solution strips across the bottom.
+- Keep panels unlinked; only the closing CTA is interactive.
+- Use CSS-only hover transitions on border, background, and a small accent rule.
+
+### 4. Closing CTA
+
+- Statement: `Wherever you are in your journey, your personal brand deserves a
+  clear direction.`
+- CTA: `Let's Build Your Brand`
+- Destination: `/contact`
+- Use a secondary outline button and keep it visually quieter than the panels.
+
+### 5. Homepage Integration
+
+- Import `AudienceSection` in `src/app/(site)/page.tsx`.
+- Render it after `<TrustSection />`.
+- Do not modify Hero, Trust, navbar, design-system preview, or later sections.
+
+### 6. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`; report actual results.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm three-section order: Hero, Trust, Audience.
+- Confirm two-column panels at `768px+` and one column on mobile.
+- Confirm exact copy, CTA href `/contact`, no horizontal overflow, no clipped
+  content, unchanged Hero/Trust content, and no browser errors.
+- Capture desktop and mobile screenshots if automation succeeds.
+
+## Definition of Done
+
+- Audience section is implemented only, directly after Trust.
+- All four audience groups receive equal visual weight and constructive copy.
+- Section uses the Amethyst identity while looking distinct from Trust.
+- Responsive behavior holds at all requested widths.
+- Hero, Trust, navbar, and isolated design-system preview remain intact.
+- Lint and production build pass.
+
+---
+
+# ProfGy — Part 07: Homepage Services Section
+
+## Current Integration
+
+- Live homepage: `src/app/(site)/page.tsx`, currently Hero, Trust, Audience.
+- Insert the Services section immediately after `<AudienceSection />`.
+- Keep the homepage a server component.
+- Audience ends on White with a bottom border; use a muted/Pale Lavender surface
+  for the Services section to create clear separation.
+- `/pricing` and `/contact` remain navigation targets without route pages yet.
+  Use the required hrefs without creating those pages in Part 07.
+
+## Implementation Tasks
+
+### 1. Component
+
+- Create `src/components/sections/services-section.tsx`.
+- Keep it server-compatible: no `"use client"`, no new dependencies, no client
+  state.
+- Reuse `Section`, `Container`, `buttonVariants`, Next `Link`, and the existing
+  `ArrowRight` icon.
+- Define a local typed `services` array with all six categories, descriptions,
+  and included activities.
+- Use custom editorial panels rather than the rounded `Card` primitive.
+
+### 2. Editorial Introduction
+
+- Use `Section spacing="lg" background="muted"` with a subtle bottom border and
+  `aria-labelledby="services-heading"`.
+- Eyebrow: `What we do`.
+- Heading: `Everything your personal brand needs to stand out.`
+- Supporting paragraph uses the supplied copy exactly.
+- Supporting statement: `One brand. One clear direction. A complete creative
+  system.`
+- Place the statement in a Deep Amethyst panel with controlled Bright Purple
+  highlighting.
+
+### 3. Six Service Panels
+
+- Implement in this order:
+  1. Personal Brand Strategy & Positioning
+  2. Content Strategy & Planning
+  3. Scriptwriting & Storytelling
+  4. Professional Content Production
+  5. Video Editing & Motion Graphics
+  6. Distribution, Engagement & Optimization
+- Use supplied descriptions and included activity lists exactly.
+- Use `md:grid-cols-2 xl:grid-cols-3`, alternating White and Pale Lavender
+  surfaces, hairline borders, large numbering, and Deep Amethyst titles.
+- Keep panels unlinked; only the closing CTAs are interactive.
+- Add CSS-only hover transitions on border, background, and a small accent rule.
+
+### 4. Production and Scope Notes
+
+- Add a transparent two-column notes band below the service grid.
+- Production model: Bangladesh packages include shooting according to the
+  selected package; international packages are remote-production based and
+  clients provide their own raw footage.
+- Scope note: Paid advertising and media buying are not included in standard
+  personal branding packages; do not imply guaranteed views, leads, followers,
+  or revenue.
+
+### 5. Closing CTA
+
+- Statement: `Your personal brand is built through every detail. Let's bring them
+  together.`
+- Primary CTA: `Explore Our Packages` to `/pricing`.
+- Secondary text link: `Have a specific vision? Let's talk.` to `/contact`.
+- Keep the text link visually quieter than the primary CTA.
+
+### 6. Homepage Integration
+
+- Import `ServicesSection` in `src/app/(site)/page.tsx`.
+- Render it after `<AudienceSection />`.
+- Do not modify Hero, Trust, Audience, navbar, design-system preview, or later
+  sections.
+
+### 7. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`; report actual results.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm four-section order: Hero, Trust, Audience, Services.
+- Confirm six panels, exact copy, notes, CTA hrefs, three/two/one column behavior,
+  no horizontal overflow, no clipped content, unchanged previous sections, and
+  no browser errors.
+- Capture desktop and mobile screenshots if automation succeeds.
+
+## Definition of Done
+
+- Services section is implemented only, directly after Audience.
+- Six services communicate a complete personal branding system without
+  overwhelming technical detail.
+- Production model and advertising scope are transparent.
+- Section uses the Amethyst identity while looking distinct from prior sections.
+- Responsive behavior holds at all requested widths.
+- Hero, Trust, Audience, navbar, and isolated design-system preview remain intact.
+- Lint and production build pass.
