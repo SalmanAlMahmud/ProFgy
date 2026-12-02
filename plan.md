@@ -1079,3 +1079,172 @@ Do not add example project data. Only approved projects may render in the future
 - Future case-study architecture exists but renders nothing until approved work
   is added.
 - Responsive validation and production build pass.
+
+---
+
+# Part 10 — Pricing & Packages
+
+## Objective
+
+Add a Pricing & Packages section immediately after Portfolio with a
+Bangladesh/International market switch. Show accurate package pricing,
+deliverables, comparison details and commercial terms without fabricated
+discounts, guarantees, or social proof.
+
+## Scope
+
+- Build only Pricing and its homepage integration.
+- Do not build Testimonials, FAQ, final CTA, Footer, or the contact form.
+- Do not modify Hero, Trust, Audience, Services, Process, Portfolio, navbar, or
+  the isolated design-system preview.
+- Do not add dependencies.
+- `/contact`, `/pricing`, and `/services` remain route targets without pages.
+- Keep query-string CTA links to `/contact?...` for future contact integration.
+
+## Content
+
+### Introduction
+
+- Eyebrow: `INVEST IN YOUR PERSONAL BRAND`
+- Heading: `The right strategy deserves the right investment.`
+- Supporting paragraph: `Choose a personal branding package designed around your
+  goals, content needs and growth journey.`
+- Statement: `Clear deliverables. Strategic execution. A consistent approach to
+  building your personal brand.`
+
+### Market Model
+
+- Bangladesh: `Full-Service Personal Branding`; physical content shooting is
+  included according to the selected package.
+- International: `Remote Personal Branding`; clients provide raw footage, with
+  remote recording guidance and production direction from ProfGy.
+- All packages: monthly pricing and a minimum three-month commitment.
+
+### Bangladesh Packages
+
+1. Starter — `৳30,000/month`; positioning `A structured starting point for
+   building your personal brand.`; CTA `Get Started`; deliverables: Personal
+   brand strategy; Content planning; 8 short-form videos per month;
+   Scriptwriting; Monthly content shoot; Video editing; Covers and captions;
+   Distribution across 3 platforms.
+2. Growth — `৳50,000/month`; positioning `A more strategic and consistent
+   approach to building your personal brand.`; CTA `Choose Growth`; deliverables:
+   Personal brand positioning and strategy; Audience and competitor research;
+   Monthly content strategy; 12 short-form videos per month; Scriptwriting and
+   hook development; Professional monthly shooting session; Shooting direction
+   and production; Video editing and motion graphics; Covers and captions;
+   Distribution across 5 platforms; Engagement and lead-generation strategy;
+   Monthly performance report and optimization.
+3. Authority — `৳80,000/month`; positioning `A comprehensive personal branding
+   partnership for people ready to build a stronger digital presence.`; CTA
+   `Choose Authority`; deliverables: Complete personal brand strategy; Advanced
+   audience research; 16–20 short-form videos per month; Professional content
+   shooting; Advanced production and creative direction; Premium editing and
+   motion graphics; Multi-platform distribution; Engagement and lead-generation
+   strategy; Monthly performance analysis; Strategy consultation and
+   optimization.
+
+### International Packages
+
+1. Starter — `$750/month`; positioning `A strategic starting point for developing
+   a recognizable personal brand remotely.`; CTA `Get Started`; deliverables:
+   Personal brand strategy; Content planning; 8 short-form videos per month;
+   Scriptwriting and hook development; Video editing and motion graphics; Content
+   covers; Distribution across 3 platforms; Monthly performance report.
+2. Growth — `$1,500/month`; positioning `A complete remote content system for
+   consistent personal brand development.`; CTA `Choose Growth`; deliverables:
+   Personal brand positioning and strategy; Audience and competitor research;
+   Monthly content strategy; 12 short-form videos per month; Scriptwriting and
+   hook engineering; Remote shooting guidance; Professional editing and motion
+   graphics; Content covers and captions; Distribution across 5 platforms;
+   Engagement and lead-generation strategy; Monthly analytics and optimization.
+3. Authority — `$2,500/month`; positioning `A premium remote personal branding
+   partnership with deeper strategic and creative involvement.`; CTA
+   `Choose Authority`; deliverables: Complete personal brand strategy; Advanced
+   audience and competitor research; 16–20 short-form videos per month; Premium
+   scriptwriting and storytelling; Remote production direction; Advanced video
+   editing and motion graphics; Multi-platform content distribution; Engagement
+   and lead-generation strategy; Performance testing and optimization; Monthly
+   strategy consultation.
+
+### CTA Destinations
+
+- `/contact?market=bangladesh&package=starter`
+- `/contact?market=bangladesh&package=growth`
+- `/contact?market=bangladesh&package=authority`
+- `/contact?market=international&package=starter`
+- `/contact?market=international&package=growth`
+- `/contact?market=international&package=authority`
+- Secondary CTA: `Need something different?` with
+  `Let's discuss a custom solution` to `/contact`.
+
+### Commercial Terms
+
+- Minimum commitment: 3 months.
+- Pricing is monthly.
+- Bangladesh packages include shooting according to the selected package.
+- International packages are remote-production based.
+- International clients must provide raw footage.
+- Paid advertising and media buying are not included.
+- Additional production, travel and special requirements may be quoted separately.
+- Results, views, followers, leads and revenue are not guaranteed.
+- Strategy is continuously optimized based on available performance insights.
+
+## Design
+
+- Use `Section spacing="lg" background="muted"` with `id="pricing"`,
+  `aria-labelledby="pricing-heading"`, `scroll-mt-20`, and a bottom hairline.
+- Header: two-column editorial split at `lg`; statement in a bordered panel.
+- Market switch: native radio inputs in a fieldset, Bangladesh selected by
+  default, visible focus treatment, and a polite live summary.
+- Cards:
+  - Starter: white surface.
+  - Growth: Deep Amethyst surface, `MOST POPULAR` badge, elevated shadow, and
+    secondary CTA for contrast.
+  - Authority: Pale Lavender surface.
+  - All CTAs use the same full-width geometry.
+- Comparison:
+  - Semantic, market-aware table at `md+`.
+  - Stacked package rows on mobile with no horizontal scrolling.
+  - Rows: video quantity, strategy depth, research, production involvement,
+    distribution scope, reporting and optimization.
+- Terms: readable body text in a two-column list rather than tiny footnotes.
+- Use existing Amethyst tokens, `Section`, `Container`, `buttonVariants`,
+  `Badge`, Next `Link`, and Lucide icons.
+- No fake discounts, crossed-out prices, limited-time offers, guarantees, or
+  unsupported claims.
+
+## Files
+
+- Create `src/config/pricing.ts`.
+- Create `src/components/sections/pricing-experience.tsx` as the client market
+  selector, cards, and comparison.
+- Create `src/components/sections/pricing-section.tsx` as the server section
+  shell, introduction, terms, and custom CTA.
+- Modify `src/app/(site)/page.tsx` to render `PricingSection` after
+  `PortfolioSection`.
+- Append this plan to `plan.md`.
+
+## Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm:
+  - Seven main sections in the correct order.
+  - Bangladesh is selected by default and switching updates packages,
+    comparison, model note, and CTA destinations.
+  - Exact prices, package names, deliverable counts, CTA labels, and terms.
+  - Growth card is visually emphasized without misleading claims.
+  - No horizontal overflow, clipped text, browser errors, or dependency changes.
+  - Previous sections and `/design-system` remain intact.
+  - `/services`, `/contact`, and `/pricing` remain `404`.
+- Capture desktop, tablet, and mobile screenshots for both markets.
+
+## Definition of Done
+
+- Pricing section is implemented only, directly after Portfolio.
+- Both markets, all three packages, comparison rows, commercial terms, and
+  custom-solution CTA are complete and accessible.
+- Responsive validation and production build pass.
+- No later sections, contact page, or unrelated changes are added.
