@@ -20,7 +20,7 @@
   --muted-foreground: #6b6177;
   --border: #e9e2f0;
   --border-strong: #d5c9e2;
-  --focus: #7038a5;
+  --focus: #a56de2;
   --success: #126b43;
   --success-soft: #e9f7ef;
   --warning: #925c00;
@@ -101,7 +101,7 @@
   --transition-slow: 300ms;
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-  --focus-ring-shadow: 0 0 0 3px rgb(112 56 165 / 0.32);
+  --focus-ring-shadow: 0 0 0 3px rgb(165 109 226 / 0.32);
 }
 
 @theme inline {
@@ -222,6 +222,66 @@
     color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--transition-fast);
   transition-timing-function: var(--ease-standard);
+}
+
+@utility px-page {
+  padding-inline: var(--page-padding-x);
+}
+
+@utility py-section-sm {
+  padding-block: var(--section-space-sm);
+}
+
+@utility py-section-md {
+  padding-block: var(--section-space-md);
+}
+
+@utility py-section-lg {
+  padding-block: var(--section-space-lg);
+}
+
+@utility p-card-sm {
+  padding: var(--card-padding-sm);
+}
+
+@utility p-card-md {
+  padding: var(--card-padding-md);
+}
+
+@utility p-card-lg {
+  padding: var(--card-padding-lg);
+}
+
+@utility gap-grid-sm {
+  gap: var(--grid-gap-sm);
+}
+
+@utility gap-grid-md {
+  gap: var(--grid-gap-md);
+}
+
+@utility gap-grid-lg {
+  gap: var(--grid-gap-lg);
+}
+
+@utility gap-stack-xs {
+  gap: var(--stack-space-xs);
+}
+
+@utility gap-stack-sm {
+  gap: var(--stack-space-sm);
+}
+
+@utility gap-stack-md {
+  gap: var(--stack-space-md);
+}
+
+@utility gap-stack-lg {
+  gap: var(--stack-space-lg);
+}
+
+@utility gap-stack-xl {
+  gap: var(--stack-space-xl);
 }
 
 *,
