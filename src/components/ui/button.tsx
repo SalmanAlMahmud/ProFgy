@@ -21,6 +21,25 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: "h-14 px-8 text-body",
 };
 
+export interface ButtonVariantOptions {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+}
+
+export function buttonVariants({
+  variant = "primary",
+  size = "md",
+  className,
+}: ButtonVariantOptions = {}) {
+  return cn(
+    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold transition-ui-fast active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
+    variantClasses[variant],
+    sizeClasses[size],
+    className,
+  );
+}
+
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -42,12 +61,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn(
-        "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold transition-ui-fast active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
-        variantClasses[variant],
-        sizeClasses[size],
-        className,
-      )}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     >
       {leftIcon ? (

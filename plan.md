@@ -260,3 +260,82 @@ Verify the preview route is unavailable in production. Stop all test servers aft
 - Part 01 functionality remains intact.
 - No navbar, hero, homepage sections, pricing, or footer are added.
 
+---
+
+# ProfGy — Part 03: Navbar & Responsive Navigation
+
+## Context
+
+- Parts 01 and 02 are complete.
+- The design system, reusable UI primitives, and the isolated `/design-system` preview exist.
+- The homepage remains the temporary Part 01 placeholder.
+- Use a `(site)` route group so the navbar renders on site pages but not on `/design-system`.
+
+## Scope
+
+Build only the website navbar and responsive mobile navigation. Do not build the
+homepage hero, other homepage sections, pricing, or footer.
+
+## Implementation Tasks
+
+### 1. Navigation Data
+
+- Create `src/config/navigation.ts` with typed navigation links and CTA data:
+  - Home `/`, Services `/services`, Our Process `/process`, Our Work `/work`,
+    About `/about`, Pricing `/pricing`, Get a Quote `/contact`.
+
+### 2. Route Structure
+
+- Keep `src/app/layout.tsx` as the root document shell.
+- Move `src/app/page.tsx` to `src/app/(site)/page.tsx` without changing its contents.
+- Create `src/app/(site)/layout.tsx` to render the navbar above site content.
+- Keep `src/app/design-system/page.tsx` outside the `(site)` group.
+
+### 3. Button Reuse
+
+- Refactor `src/components/ui/button.tsx` minimally to export a reusable
+  `buttonVariants` helper while preserving the existing `Button` API and styles.
+- Use `buttonVariants` with Next.js `Link` for the CTA; avoid duplicate classes
+  and avoid nesting a button inside a link.
+
+### 4. Layout Components
+
+- Create `src/components/layout/navbar.tsx` as a server-compatible component:
+  - Sticky white header, subtle bottom border, consistent `80px` height.
+  - Desktop layout: ProfGy wordmark left, centered navigation, Get a Quote CTA right.
+  - Uses existing `Container` and design tokens.
+- Create `src/components/layout/nav-links.tsx` as a client component:
+  - Next.js `Link` items from navigation config.
+  - Active route state via `usePathname()` with `aria-current="page"`.
+  - Hover, active, and visible focus states.
+- Create `src/components/layout/mobile-nav.tsx` as a client component:
+  - Lucide `Menu`/`X` toggle button with `aria-label`, `aria-expanded`, `aria-controls`.
+  - Clean mobile panel below the header with vertical links and full-width CTA.
+  - Close on link click, Escape, route change, and desktop resize.
+  - Prevent background scrolling while open; restore on close/unmount.
+  - Move focus into the panel on open, return focus to the toggle on close.
+  - Implement lightweight focus trapping and no unnecessary direct DOM manipulation.
+
+### 5. Visual Direction
+
+- Premium, editorial, restrained.
+- Space Grotesk wordmark, Deep Amethyst primary text, Amethyst/Bright Purple accents.
+- Generous spacing, subtle border, rounded CTA, no glassmorphism or excessive animation.
+- Desktop navigation at `lg+`; mobile navigation below `1024px`.
+
+### 6. Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Verify `/` and `/design-system` behavior in development.
+- Verify production keeps `/design-system` unavailable.
+- Test widths `1440`, `1024`, `768`, `390`, and `375`.
+- Capture desktop and mobile screenshots, including open mobile menu.
+- Check sticky behavior, overflow, alignment, z-index, scroll lock, keyboard, and Escape behavior.
+
+## Definition of Done
+
+- Navbar appears on site pages and not on the isolated design-system preview.
+- Desktop and mobile navigation are accessible and responsive.
+- Existing Part 01 and Part 02 functionality remains intact.
+- Lint and production build pass.
+- No hero, homepage sections, pricing, or footer are added.
