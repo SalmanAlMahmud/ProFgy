@@ -124,7 +124,7 @@ export function ServicesSection() {
 
               <h2
                 id="services-heading"
-                className="mt-5 max-w-4xl text-balance font-heading text-h2 text-deep-amethyst md:text-h1"
+                className="mt-5 max-w-4xl scroll-mt-20 text-balance font-heading text-h2 text-deep-amethyst md:text-h1"
               >
                 Everything your personal brand needs to stand out.
               </h2>

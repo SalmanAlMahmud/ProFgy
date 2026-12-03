@@ -1248,3 +1248,318 @@ discounts, guarantees, or social proof.
   custom-solution CTA are complete and accessible.
 - Responsive validation and production build pass.
 - No later sections, contact page, or unrelated changes are added.
+
+---
+
+# Part 11 — Testimonials & Social Proof
+
+## Objective
+
+Add a premium credibility and social-proof section immediately after Pricing.
+Since ProfGy has no approved public testimonials, completed case studies,
+verified metrics, or client quotes, the section must build trust through working
+philosophy, strategic approach, and transparent delivery standards. Do not
+invent testimonials, client names, logos, ratings, statistics, or success
+stories, and do not present the ongoing client project as a completed result.
+
+## Scope
+
+- Build only the Testimonials & Social Proof section and its homepage integration.
+- Do not build FAQ, final CTA, Footer, Contact page, or additional pages.
+- Do not add new pricing features or modify previous sections.
+- Do not modify the isolated design-system preview.
+- Do not add dependencies.
+
+## Content
+
+### Introduction
+
+- Eyebrow: `THE PROF GY DIFFERENCE`
+- Heading: `Trust is built through the work.`
+- Description: `Building a personal brand takes more than posting content. It
+  takes a clear strategy, consistent execution, and a team that understands what
+  makes your voice worth hearing.`
+
+### Credibility Pillars
+
+1. `01 — Strategy Before Content` — `Every strong personal brand starts with
+   clarity. We define your positioning, audience, message, and content direction
+   before production begins.`
+2. `02 — Consistency With Purpose` — `Consistent content matters when every piece
+   has a reason to exist. Our process connects storytelling, creative production,
+   and platform distribution.`
+3. `03 — Transparent Collaboration` — `From planning to publishing, we keep the
+   process structured, communication clear, and decisions connected to your brand
+   objectives.`
+
+## Design
+
+- Use `Section spacing="lg" background="default"` with `id="difference"`,
+  `aria-labelledby="testimonials-heading"`, `scroll-mt-20`, and a subtle bottom
+  hairline.
+- Header: two-column editorial split at `lg`; statement in a Pale Lavender panel
+  with a Bright Purple left rule.
+- Three pillar cards with large `01`–`03` markers, Lucide icons, hairline
+  borders, alternating White/Pale Lavender surfaces, Deep Amethyst titles, and
+  controlled hover emphasis.
+- No stock portraits, fake client photos, fake quotes, stars, logos, counts, or
+  metrics. Avoid a testimonial carousel at this stage.
+- Keep the layout visually connected to the preceding Pricing section while
+  looking distinct from earlier sections.
+- Reuse existing Amethyst tokens, `Section`, `Container`, `cn`, and Lucide icons.
+
+## Future Testimonial Readiness
+
+- Create `src/config/testimonials.ts` with typed `TestimonialPermissionStatus`,
+  `Testimonial`, and an intentionally empty `testimonials` array.
+- Filter to `approved` testimonials in the section and render a client-voices
+  block only when at least one approved testimonial exists.
+- Do not render empty testimonial cards or fabricated examples.
+
+## Motion and Accessibility
+
+- Create `src/components/sections/testimonials-reveal.tsx` as a small client
+  wrapper using Framer Motion `whileInView` with a one-time reveal.
+- Respect `prefers-reduced-motion` by disabling transforms and duration.
+- Use semantic `section`, `h2`, `article`, and `h3` elements; mark decorative
+  icons and rules `aria-hidden`.
+- Maintain sufficient color contrast and avoid screen-reader noise.
+
+## Responsive Behavior
+
+- Header stacks below `lg` and uses an editorial split at `lg+`.
+- Pillars: one column on mobile, two columns at `md` with the third spanning both,
+  and three columns at `lg+`.
+- Check `1440px`, `1280px`, `1024px`, `768px`, `390px`, and `375px`.
+- No horizontal overflow, clipped content, or overlapping decoration.
+
+## Files
+
+- Create `src/config/testimonials.ts`.
+- Create `src/components/sections/testimonials-reveal.tsx`.
+- Create `src/components/sections/testimonials-section.tsx`.
+- Modify `src/app/(site)/page.tsx` to render `TestimonialsSection` after
+  `PricingSection`.
+- Append this plan to `plan.md`.
+
+## Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Inspect at `1440x900`, `1280x800`, `1024x768`, `768x1024`, `390x844`, and
+  `375x812`.
+- Confirm eight-section order, exact copy, three/two/one column behavior, no
+  horizontal overflow or clipped content, reduced-motion behavior, and unchanged
+  prior sections.
+- Confirm no fabricated social proof, client claims, ratings, logos, or metrics
+  appear.
+- Capture desktop, tablet, and mobile screenshots if automation succeeds.
+
+## Definition of Done
+
+- Testimonials & Social Proof section is implemented only, directly after Pricing.
+- Credibility is communicated through philosophy and process, not fabricated proof.
+- Future testimonial architecture exists but renders nothing until approved quotes
+  are added.
+- Responsive validation and production build pass.
+- Previous sections and the isolated design-system preview remain intact.
+
+---
+
+# Part 12 — FAQ Section
+
+## Objective
+
+Add a premium, accessible FAQ section immediately after the Testimonials &
+Social Proof section. Answer common personal-branding questions clearly and
+honestly, without unsupported claims, fake proof, or invented timelines.
+
+## Scope
+
+- Build only the FAQ section and its homepage integration.
+- Do not build Final CTA, Footer, Contact page, additional pages, or new
+  services/pricing packages.
+- Do not modify previous sections or the isolated design-system preview.
+- Do not add dependencies.
+- Update the live homepage route `src/app/(site)/page.tsx`; `src/app/page.tsx`
+  does not exist in this route-group structure.
+
+## Content
+
+### Introduction
+
+- Eyebrow: `GOT QUESTIONS?`
+- Heading: `Everything you need to know.`
+- Description: `Choosing the right personal branding partner is an important
+  decision. Here are answers to the questions we hear most often.`
+
+### FAQ Items
+
+Implement all 12 supplied Q&A items in order:
+1. What does ProfGy do?
+2. Who is ProfGy's service designed for?
+3. What is included in a monthly package?
+4. What is the difference between Bangladesh and International packages?
+5. How many videos will I receive each month?
+6. Do I need to provide my own footage?
+7. How long do I need to work with ProfGy?
+8. Are paid advertisements included?
+9. Do you guarantee views, followers, or leads?
+10. Can I request a custom package?
+11. How does the onboarding process work?
+12. What happens if I need additional production or special requirements?
+
+Preserve supplied copy exactly. Do not claim a specific onboarding duration or
+turnaround time.
+
+### Closing Prompt
+
+- `Still have questions?`
+- `Let's talk about what your personal brand needs.`
+- CTA: `Talk to Our Team` linking to existing `/contact` route target.
+
+## Design
+
+- Use `Section spacing="lg" background="muted"` with `id="faq"`,
+  `aria-labelledby="faq-heading"`, `scroll-mt-20`, and subtle hairline.
+- Desktop: two-column editorial layout; left intro/contact prompt, right
+  accordion. Tablet/mobile: stacked.
+- Clean accordion with plus/minus indicator, restrained transitions, Deep
+  Amethyst/Amethyst/Bright Purple accents, and Pale Lavender/white surfaces.
+- Avoid generic FAQ templates, excessive gradients, and decorative clutter.
+
+## Data and Behavior
+
+- Create `src/config/faq.ts` with typed `FaqItem` (`id`, `question`, `answer`)
+  and a maintainable `faqItems` array.
+- Create `src/components/sections/faq-accordion.tsx` as a client component with
+  React state for a single active item.
+- Clicking expands/collapses; only one item open at a time.
+- Use semantic button controls with `aria-expanded`, `aria-controls`, panel ids,
+  `role="region"`, and `aria-labelledby`.
+- Keep keyboard accessibility and visible focus states. Respect
+  `prefers-reduced-motion`.
+
+## Files
+
+- Create `src/config/faq.ts`.
+- Create `src/components/sections/faq-accordion.tsx`.
+- Create `src/components/sections/faq-section.tsx`.
+- Modify `src/app/(site)/page.tsx` to render `FaqSection` after
+  `TestimonialsSection`.
+- Append this plan to `plan.md`.
+
+## Validation
+
+- Run `pnpm.cmd run lint` and `pnpm.cmd run build`.
+- Check TypeScript, imports, and component paths.
+- Test accordion open/close, single-open behavior, keyboard activation, and ARIA
+  state updates.
+- Check responsive layouts at `1440`, `1280`, `1024`, `768`, `390`, `375`.
+- Confirm FAQ appears immediately after Testimonials and prior sections remain
+  unchanged.
+
+## Definition of Done
+
+- FAQ section is implemented only, directly after Testimonials & Social Proof.
+- All 12 FAQ items are present with exact supplied copy.
+- Accordion is accessible, keyboard usable, responsive, and reduced-motion aware.
+- Lint and production build pass.
+
+# Part 13 — Final CTA Section
+
+## Objective
+
+- Build a visually striking final homepage CTA after `FaqSection`.
+- Create only `FinalCtaSection` and required homepage integration.
+
+## Content
+
+- Eyebrow: `YOUR NEXT CHAPTER STARTS HERE`
+- Heading: `Your expertise deserves to be seen.`
+- Supporting text: `Let's turn what you know, what you do, and what makes you different into a personal brand people recognize, trust, and remember.`
+- Primary CTA: `Build My Personal Brand`
+- Secondary CTA: `Explore Our Packages`
+- Supporting line: `Strategic thinking. Consistent execution. Meaningful influence.`
+
+## Design
+
+- Deep Amethyst/Royal Purple atmosphere, bold editorial typography, strong contrast, restrained glow/decorative type, no generic SaaS banner.
+- Use `Section` dark treatment, `Container`, semantic links with `buttonVariants`.
+- Decorative elements are `aria-hidden`, pointer-events none, behind content; no stock photos, fake portraits/metrics/logos, or unverified claims.
+
+## Routing
+
+- Primary CTA links to existing `/contact` target (site-wide convention); do not create contact page/route.
+- Secondary CTA links to existing same-page `#pricing` anchor.
+
+## Behavior and Accessibility
+
+- Semantic section, meaningful heading hierarchy, clear accessible link names, visible focus, sufficient contrast.
+- Restrained Framer Motion reveal; respect `prefers-reduced-motion`; minimal client JS.
+- Responsive at 1440, 1280, 1024, 768, 390, 375; no horizontal overflow; CTAs stack on small mobile.
+
+## Files
+
+- Create `src/components/sections/final-cta-section.tsx`.
+- Create `src/components/sections/final-cta-reveal.tsx` if needed for restrained motion.
+- Modify `src/app/(site)/page.tsx` to render `FinalCtaSection` after `FaqSection`.
+- Append this plan to `plan.md`.
+
+## Validation
+
+- Run `pnpm.cmd run lint`, `pnpm.cmd run build`, and TypeScript check.
+- Verify imports, `/contact` and `#pricing` targets, responsive layouts, overflow, keyboard/focus, reduced motion.
+
+## Scope Boundaries
+
+- Do not build Footer, Contact page, About, Services, or additional homepage sections.
+
+# Part 14 — Global Footer
+
+## Objective
+
+- Build a premium, responsive global footer.
+- Create `src/components/layout/footer.tsx` and integrate it once in the public site layout.
+
+## Layout
+
+- Brand column: existing text-based `ProfGy` mark, supplied brand description, and `siteConfig.tagline`.
+- Explore column: valid links only — Home `/`, Services `#services-heading`, Our Process `#process`, Work `#work`, Pricing `#pricing`, FAQ `#faq`, Contact `#final-cta`. Omit About because no route or section exists.
+- Services column: exact established services from `services-section.tsx`, plus a “View all services” link to `#services-heading`.
+- Contact column: no invented contact details; use “Let's talk about your brand” CTA to `#final-cta` and existing markets from `siteConfig`.
+- Bottom bar: subtle divider, dynamic copyright year, and `siteConfig.industry`.
+
+## Design
+
+- Deep Amethyst background with lavender/white text, thin accent line, restrained glow, editorial typography, generous spacing.
+- Four columns on desktop, two on tablet with brand/contact spanning full width, one on mobile.
+- Visually connect with the Final CTA without duplicating its oversized decorative treatment.
+
+## Routing and Data
+
+- Use only existing routes and anchors; do not create broken links.
+- No verified email, phone, location, or social URLs exist, so omit contact details and social links. Do not add fake legal links.
+- Use `siteConfig.name`, `siteConfig.tagline`, `siteConfig.markets`, and `siteConfig.industry`.
+
+## Files
+
+- Create `src/components/layout/footer.tsx`.
+- Modify `src/app/(site)/layout.tsx` to render `Footer` after `{children}`.
+- Append this plan to `plan.md`.
+
+## Accessibility
+
+- Semantic `<footer>`, labeled footer navigation, meaningful link names, global focus-visible styles, sufficient contrast, decorative elements hidden from assistive technology.
+
+## Validation
+
+- Run `pnpm.cmd run lint`, `pnpm.cmd exec tsc --noEmit`, and `pnpm.cmd run build`.
+- Verify footer renders exactly once on `/`.
+- Verify all footer hrefs resolve to `/` or existing anchor IDs.
+- Verify the copyright year is dynamic.
+- Check responsive layouts at 1440, 1280, 1024, 768, 390, 375; no horizontal overflow or clipped content.
+
+## Scope Boundaries
+
+- Do not build Contact, About, Services, Privacy Policy, or Terms pages.
+- Do not add social accounts or additional homepage sections.
