@@ -57,7 +57,7 @@ export function AboutAuthorityEngine() {
             </div>
 
             <Link
-              href="/#process"
+              href="/process"
               className={buttonVariants({
                 variant: "inverse",
                 size: "md",

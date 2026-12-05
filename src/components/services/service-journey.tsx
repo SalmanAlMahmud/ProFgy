@@ -32,7 +32,7 @@ export function ServiceJourney() {
             <p className="max-w-prose text-body-lg text-muted-foreground">
               Strategy, content, production, distribution, and optimization should not operate as disconnected tasks. At ProfGy, each stage supports the same positioning, message, and long-term direction.
             </p>
-            <Link href="/#process" className="mt-5 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline">
+            <Link href="/process" className="mt-5 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline">
               See the ProfGy Authority Engine
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>

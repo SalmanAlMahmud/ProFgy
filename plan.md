@@ -1725,3 +1725,53 @@ turnaround time.
 - pnpm.cmd exec tsc --noEmit
 - pnpm.cmd run build
 - Verify /services, nav/footer once, links/anchors, responsive behavior, and accurate BD/International wording.
+
+# Part 18 — Authority Engine / Process Page
+
+## Objective
+
+- Build a dedicated Process page at /process presenting The ProfGy Authority Engine.
+- Explain the seven-stage methodology in depth without renaming or adding frameworks.
+- Reuse existing site layout/components; do not rebuild homepage/About/Services.
+
+## Route and Architecture
+
+- Route: src/app/(site)/process/page.tsx (site route group reuses Navbar/Footer).
+- Components: src/components/process/.
+- Typed stage/workflow content kept in process components/data.
+
+## Navigation
+
+- Main nav Process points to /process.
+- Footer/About/Services process references point to /process.
+- Homepage process section remains unchanged.
+
+## Page Structure
+
+1. Process Hero (THE PROF GY AUTHORITY ENGINE) with CTAs to #methodology and /services.
+2. Methodology Overview (OUR SIGNATURE FRAMEWORK) with 7 connected stages.
+3. Seven detailed stage sections (Discover, Position, Strategize, Create, Distribute, Engage, Optimize).
+4. Continuous Improvement Cycle (BUILT TO EVOLVE) feedback loop: Create ? Distribute ? Engage ? Optimize ? Strategize.
+5. Collaboration & Delivery (WORKING TOGETHER) with ProfGy/client responsibilities.
+6. What the Process Looks Like Monthly (5-step conceptual rhythm).
+7. Closing CTA (Start Your Brand Journey / Explore Our Services).
+
+## Content / Constraints
+
+- No guaranteed views/followers/leads/revenue/outcomes or fixed turnaround promises.
+- Stage 4: Bangladesh includes shooting per selected package; International clients provide raw footage and receive remote recording guidance/production direction.
+- No claim that every platform/publishing activity is included in every package.
+- No claim that ProfGy guarantees or personally manages every audience interaction.
+- Exact responsibilities/scheduling depend on selected package and market.
+
+## SEO
+
+- Title: How We Work | The ProfGy Authority Engine
+- Description: Explore the ProfGy Authority Engine, a seven-stage personal branding process covering discovery, positioning, strategy, content creation, distribution, engagement, and optimization.
+
+## Validation
+
+- pnpm.cmd run lint
+- pnpm.cmd exec tsc --noEmit
+- pnpm.cmd run build
+- Verify /process, links/anchors, stage order, BD/International wording, responsive behavior, and console.

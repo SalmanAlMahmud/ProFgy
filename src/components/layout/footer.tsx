@@ -8,7 +8,7 @@ const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our Process", href: "/#process" },
+  { label: "Our Process", href: "/process" },
   { label: "Work", href: "/#work" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
