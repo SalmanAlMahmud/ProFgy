@@ -6,12 +6,13 @@ import { siteConfig } from "@/config/site";
 
 const exploreLinks = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "#services-heading" },
-  { label: "Our Process", href: "#process" },
-  { label: "Work", href: "#work" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#final-cta" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Our Process", href: "/#process" },
+  { label: "Work", href: "/#work" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#final-cta" },
 ] as const;
 
 const footerServices = [
@@ -95,7 +96,7 @@ export function Footer() {
               ))}
             </ul>
             <Link
-              href="#services-heading"
+              href="/services"
               className="mt-5 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-soft-lavender underline-offset-4 transition-ui-fast hover:text-surface-dark-foreground hover:underline"
             >
               View all services
@@ -111,7 +112,7 @@ export function Footer() {
               Have a project in mind? Let&apos;s talk about your brand.
             </p>
             <Link
-              href="#final-cta"
+              href="/#final-cta"
               className="mt-5 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-soft-lavender underline-offset-4 transition-ui-fast hover:text-surface-dark-foreground hover:underline"
             >
               Let&apos;s talk about your brand

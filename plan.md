@@ -1624,3 +1624,104 @@ turnaround time.
 - Do not build Contact, About, Services, Privacy Policy, or Terms pages.
 - Do not invent contact details, testimonials, client work, metrics, ratings, awards, or results.
 - Do not change approved pricing or add unrelated dependencies.
+# Part 16 — About Page
+
+## Objective
+
+- Build a premium editorial About page at /about without rebuilding the homepage.
+- Reuse the existing site layout, Navbar, Footer, design tokens, and component patterns.
+- Communicate ProfGy's identity, purpose, philosophy, and approach with no fake proof.
+
+## Route and Architecture
+
+- Route: src/app/(site)/about/page.tsx (inside site route group to reuse existing Navbar/Footer layout).
+- Reusable sections: src/components/about/.
+- Keep content factual and aligned with approved ProfGy positioning.
+
+## Navigation / Shared Links
+
+- Ensure main navigation includes an About link to /about.
+- Normalize shared CTA/hash destinations to root-safe paths (/#...) so Navbar/Footer/About CTAs work from /about.
+- Do not duplicate Navbar/Footer.
+
+## Page Structure
+
+1. About Hero (ABOUT PROF GY) with editorial dark visual, two CTAs.
+2. The Brand Story (WHY PROF GY EXISTS) with editorial copy block.
+3. Mission & Vision (two contrasting blocks).
+4. Our Philosophy (WHAT WE BELIEVE) with four principles.
+5. The ProfGy Authority Engine (OUR APPROACH) using existing 7-stage methodology.
+6. Who We Work With (four audience categories).
+7. What Makes Our Approach Different (six highlights + scope note).
+8. Closing CTA (Let's Work Together / Explore Our Packages).
+
+## Content / Constraints
+
+- No founder story, founding date, team members, testimonials, client names, stats, or fabricated results.
+- No fake portraits/photos; use abstract/editorial visuals only.
+- Delivery scope depends on selected package and market.
+- No contact/services/process/portfolio page builds.
+
+## SEO
+
+- Page metadata title: About ProfGy | Personal Branding Agency
+- Description: Discover ProfGy's philosophy, mission, and strategic approach to building personal brands through positioning, storytelling, content creation, and distribution.
+- No canonical domain invented.
+
+## Validation
+
+- pnpm.cmd run lint
+- pnpm.cmd exec tsc --noEmit
+- pnpm.cmd run build
+- Verify /about renders, nav/footer once, CTA/anchor destinations, responsive behavior, and no console errors.
+
+# Part 17 — Dedicated Services Page
+
+## Objective
+
+- Build a dedicated Services page at /services without rebuilding existing pages.
+- Explain ProfGy's services in detail, show how they connect, and guide visitors to packages or consultation.
+- Keep positioning premium/full-service and consistent with homepage, About, pricing, and FAQ.
+
+## Route and Architecture
+
+- Route: src/app/(site)/services/page.tsx (site route group reuses Navbar/Footer layout).
+- Components: src/components/services/.
+- Reuse existing UI primitives and FAQ accordion.
+
+## Navigation
+
+- Main nav Services points to /services.
+- Footer Services links point to /services.
+- Cross-route CTAs use root-safe /#... destinations.
+
+## Page Structure
+
+1. Services Hero (WHAT WE DO) with #service-overview and /#pricing CTAs.
+2. Service Overview (OUR CAPABILITIES) with six core service categories.
+3. How the Services Connect (THE BIGGER PICTURE) using ProfGy Authority Engine stages.
+4. Delivery Models (BUILT FOR YOUR MARKET) for Bangladesh and International.
+5. Deliverables at a Glance (8 / 12 / 16–20 monthly videos + package/market notes).
+6. Who These Services Are For (four audience cards).
+7. FAQ Preview (three questions, answers consistent with existing FAQ).
+8. Final CTA (Start a Conversation / Explore Packages).
+
+## Content / Constraints
+
+- No guarantees, fake results, fake photos, or invented claims.
+- International = remote-production; clients provide raw footage; no physical shooting implied.
+- Bangladesh includes shooting according to selected package.
+- Paid advertising/media buying not included.
+- Do not create new pricing values or a new methodology.
+
+## SEO
+
+- Title: Personal Branding Services | ProfGy
+- Description: Explore ProfGy's personal branding services, including brand strategy, content planning, scriptwriting, video production, editing, distribution, and optimization.
+
+## Validation
+
+- pnpm.cmd run lint
+- pnpm.cmd exec tsc --noEmit
+- pnpm.cmd run build
+- Verify /services, nav/footer once, links/anchors, responsive behavior, and accurate BD/International wording.
