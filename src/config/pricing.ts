@@ -1,4 +1,4 @@
-export type PricingMarketId = "bangladesh" | "international";
+﻿export type PricingMarketId = "bangladesh" | "international";
 export type PricingPackageId = "starter" | "growth" | "authority";
 
 export interface PricingPackage {
@@ -65,12 +65,12 @@ export const pricingMarkets = {
       {
         id: "starter",
         name: "Starter",
-        price: "৳30,000",
+        price: "à§³30,000",
         billingPeriod: "/ month",
         positioning:
           "A structured starting point for building your personal brand.",
         ctaLabel: "Get Started",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         deliverables: [
           "Personal brand strategy",
           "Content planning",
@@ -85,12 +85,12 @@ export const pricingMarkets = {
       {
         id: "growth",
         name: "Growth",
-        price: "৳50,000",
+        price: "à§³50,000",
         billingPeriod: "/ month",
         positioning:
           "A more strategic and consistent approach to building your personal brand.",
         ctaLabel: "Choose Growth",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         popular: true,
         deliverables: [
           "Personal brand positioning and strategy",
@@ -110,16 +110,16 @@ export const pricingMarkets = {
       {
         id: "authority",
         name: "Authority",
-        price: "৳80,000",
+        price: "à§³80,000",
         billingPeriod: "/ month",
         positioning:
           "A comprehensive personal branding partnership for people ready to build a stronger digital presence.",
         ctaLabel: "Choose Authority",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         deliverables: [
           "Complete personal brand strategy",
           "Advanced audience research",
-          "16–20 short-form videos per month",
+          "16â€“20 short-form videos per month",
           "Professional content shooting",
           "Advanced production and creative direction",
           "Premium editing and motion graphics",
@@ -136,7 +136,7 @@ export const pricingMarkets = {
         values: {
           starter: "8 per month",
           growth: "12 per month",
-          authority: "16–20 per month",
+          authority: "16â€“20 per month",
         },
       },
       {
@@ -197,7 +197,7 @@ export const pricingMarkets = {
         positioning:
           "A strategic starting point for developing a recognizable personal brand remotely.",
         ctaLabel: "Get Started",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         deliverables: [
           "Personal brand strategy",
           "Content planning",
@@ -217,7 +217,7 @@ export const pricingMarkets = {
         positioning:
           "A complete remote content system for consistent personal brand development.",
         ctaLabel: "Choose Growth",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         popular: true,
         deliverables: [
           "Personal brand positioning and strategy",
@@ -241,11 +241,11 @@ export const pricingMarkets = {
         positioning:
           "A premium remote personal branding partnership with deeper strategic and creative involvement.",
         ctaLabel: "Choose Authority",
-        href: "#final-cta",
+        href: "/contact?market=bangladesh&package=starter#project-inquiry",
         deliverables: [
           "Complete personal brand strategy",
           "Advanced audience and competitor research",
-          "16–20 short-form videos per month",
+          "16â€“20 short-form videos per month",
           "Premium scriptwriting and storytelling",
           "Remote production direction",
           "Advanced video editing and motion graphics",
@@ -262,7 +262,7 @@ export const pricingMarkets = {
         values: {
           starter: "8 per month",
           growth: "12 per month",
-          authority: "16–20 per month",
+          authority: "16â€“20 per month",
         },
       },
       {
@@ -308,3 +308,4 @@ export const pricingMarkets = {
     ],
   },
 } satisfies Record<PricingMarketId, PricingMarket>;
+

@@ -9,10 +9,10 @@ const exploreLinks = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Our Process", href: "/process" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#final-cta" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 const footerServices = [
@@ -112,7 +112,7 @@ export function Footer() {
               Have a project in mind? Let&apos;s talk about your brand.
             </p>
             <Link
-              href="/#final-cta"
+              href="/contact#project-inquiry"
               className="mt-5 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-soft-lavender underline-offset-4 transition-ui-fast hover:text-surface-dark-foreground hover:underline"
             >
               Let&apos;s talk about your brand

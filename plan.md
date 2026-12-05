@@ -1775,3 +1775,94 @@ turnaround time.
 - pnpm.cmd exec tsc --noEmit
 - pnpm.cmd run build
 - Verify /process, links/anchors, stage order, BD/International wording, responsive behavior, and console.
+
+# Part 19 — Work / Portfolio Page
+
+## Objective
+
+- Build a premium /work page that communicates ProfGy's creative capabilities without presenting unfinished work as completed case studies.
+- Reuse existing site layout, design system, and component conventions.
+- Keep the page complete and intentional with no published case studies.
+
+## Route and Architecture
+
+- Route: src/app/(site)/work/page.tsx (site route group reuses Navbar/Footer).
+- Components: src/components/work/.
+- Reuse existing portfolio type/data structure (src/config/portfolio.ts) for future-ready case studies.
+
+## Navigation
+
+- Main nav Work points to /work.
+- Footer Work points to /work.
+- Inquiry CTAs use existing destination /#final-cta (no contact route invented).
+
+## Page Structure
+
+1. Work Hero (OUR WORK) with capability and project CTAs.
+2. Featured Capabilities (5 categories).
+3. Creative Showcase (illustrative capability demonstrations, not client projects).
+4. Our Creative Approach (links to /process).
+5. Case Studies future-ready section (approved-only rendering; premium empty state when none).
+6. Collaboration Section (links to /services and /#final-cta).
+7. Final CTA (homepage CTA language, existing inquiry destination).
+
+## Content / Constraints
+
+- No unfinished work presented as completed case study.
+- No fake client names/logos/industries/projects/testimonials/metrics/results.
+- No stock photos as client work; no confidential material.
+- Showcase uses abstract/CSS visual compositions labeled as creative directions/formats.
+- Case study data structure remains typed; no fictional entries.
+
+## SEO
+
+- Title: Our Work & Creative Capabilities | ProfGy
+- Description: Explore ProfGy's personal branding capabilities, including brand strategy, content planning, storytelling, video editing, and multi-platform distribution.
+
+## Validation
+
+- pnpm.cmd run lint
+- pnpm.cmd exec tsc --noEmit
+- pnpm.cmd run build
+- Verify /work, nav links, CTA destinations, responsive behavior, reduced-motion handling, and no fabricated claims.
+
+# Part 20 — Contact / Project Inquiry Page
+
+## Objective
+
+- Build a premium /contact project inquiry page with a real, usable frontend form.
+- Collect qualified inquiry details and explain next steps after outreach.
+- No fake submission success and no invented contact channels/credentials.
+
+## Route and Architecture
+
+- Route: src/app/(site)/contact/page.tsx (reuses Navbar/Footer).
+- Components: src/components/contact/.
+- Form logic/types/service: src/lib/contact/.
+
+## Submission Reality
+
+- Repository inspected: no existing API route, backend, DB, email service, or form endpoint.
+- submitProjectInquiry() abstraction created; returns explicit not-configured delivery result.
+- UI shows loading/error states honestly; preserves entered values; no fake success.
+
+## Page Structure
+
+1. Contact Hero (LET'S WORK TOGETHER) with anchor to inquiry form.
+2. Contact Information (only verified channels; none configured -> form-directed message only).
+3. Project Inquiry Form (sections A-G, validation, consent, loading/error states).
+4. What Happens Next (Review / Connect / Plan).
+5. Reassurance (Not Sure Where to Start?) with /process and /services CTAs.
+6. Final CTA anchored to inquiry form.
+
+## Navigation / CTA Updates
+
+- Footer Contact points to /contact.
+- Inquiry-intent CTAs updated to /contact where appropriate (nav primary CTA, pricing package CTAs, contact-oriented section/page CTAs).
+
+## Validation
+
+- pnpm.cmd run lint
+- pnpm.cmd exec tsc --noEmit
+- pnpm.cmd run build
+- Manual checks for required/invalid-email/optional/consent/loading/error/no-fake-success/value-preservation/responsive.
