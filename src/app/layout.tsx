@@ -21,6 +21,12 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.description,
+    type: "website",
+    siteName: siteConfig.name,
+  },
 };
 
 export default function RootLayout({

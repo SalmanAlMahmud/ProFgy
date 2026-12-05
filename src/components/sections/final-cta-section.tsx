@@ -79,7 +79,7 @@ export function FinalCtaSection() {
           <FinalCtaReveal delay={0.24} className="mt-10 w-full sm:mt-12">
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
               <Link
-                href="/contact"
+                href="#process"
                 className={buttonVariants({
                   variant: "secondary",
                   size: "lg",
@@ -87,7 +87,7 @@ export function FinalCtaSection() {
                     "w-full min-w-[15.5rem] shadow-accent sm:w-auto",
                 })}
               >
-                Build My Personal Brand
+                See How We Work
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
 

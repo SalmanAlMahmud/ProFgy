@@ -59,12 +59,12 @@ export function TestimonialsSection() {
               className="grid gap-grid-lg lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-end"
             >
               <div>
-                <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+                <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-current"
                   />
-                  The Prof Gy difference
+                  The ProfGy difference
                 </p>
 
                 <h2
@@ -148,7 +148,7 @@ export function TestimonialsSection() {
                       />
                     </div>
 
-                    <p className="relative mt-8 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+                    <p className="relative mt-8 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                       Principle {pillar.number}
                     </p>
                     <h3 className="relative mt-3 max-w-xs font-heading text-h3 text-deep-amethyst">

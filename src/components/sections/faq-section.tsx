@@ -23,7 +23,7 @@ export function FaqSection() {
             className="grid gap-grid-lg lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start"
           >
             <div className="lg:pr-4">
-              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-current"
@@ -52,8 +52,8 @@ export function FaqSection() {
                   become.
                 </p>
                 <Link
-                  href="/contact"
-                  className="mt-4 inline-flex items-center gap-2 text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline"
+                  href="#final-cta"
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline"
                 >
                   Ask us directly
                   <ArrowRight aria-hidden="true" className="size-4" />
@@ -80,7 +80,7 @@ export function FaqSection() {
             </div>
 
             <Link
-              href="/contact"
+              href="#final-cta"
               className={buttonVariants({
                 variant: "primary",
                 size: "md",

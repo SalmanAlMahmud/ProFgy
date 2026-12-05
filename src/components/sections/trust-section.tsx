@@ -44,7 +44,7 @@ export function TrustSection() {
       <Container className="relative">
         <div className="flex flex-col gap-grid-lg">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-stack-md text-center">
-            <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+            <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-current"
@@ -83,7 +83,7 @@ export function TrustSection() {
                     : "border-t border-border-strong pt-6"
                 }
               >
-                <span className="text-label font-semibold tracking-[0.2em] text-bright-purple">
+                <span className="text-label font-semibold tracking-[0.2em] text-amethyst">
                   {pillar.number}
                 </span>
                 <h3 className="mt-4 font-heading text-h4 text-deep-amethyst">
@@ -100,15 +100,15 @@ export function TrustSection() {
             <p className="mx-auto max-w-4xl text-balance text-center font-heading text-h3 text-deep-amethyst md:text-h2">
               <span className="block">
                 Your expertise is the{" "}
-                <span className="text-bright-purple">foundation.</span>
+                <span className="text-amethyst">foundation.</span>
               </span>{" "}
               <span className="block">
                 Your story is the{" "}
-                <span className="text-bright-purple">connection.</span>
+                <span className="text-amethyst">connection.</span>
               </span>{" "}
               <span className="block">
                 Your personal brand is the{" "}
-                <span className="text-bright-purple">result.</span>
+                <span className="text-amethyst">result.</span>
               </span>
             </p>
           </div>

@@ -204,7 +204,7 @@ function CapabilityCopy({
     >
       <div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+          <span className="text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
             Capability {capability.number}
           </span>
           <span
@@ -261,7 +261,7 @@ export function PortfolioSection() {
         <div className="flex flex-col gap-grid-lg">
           <div className="grid gap-grid-lg lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-end">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-current"
@@ -334,7 +334,7 @@ export function PortfolioSection() {
                     key={project.slug}
                     className="border border-border-strong p-6"
                   >
-                    <p className="text-label font-semibold uppercase tracking-[0.16em] text-bright-purple">
+                    <p className="text-label font-semibold uppercase tracking-[0.16em] text-amethyst">
                       {project.industry}
                     </p>
                     <h3 className="mt-3 font-heading text-h4 text-deep-amethyst">
@@ -368,7 +368,7 @@ export function PortfolioSection() {
 
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:justify-end">
                 <Link
-                  href="/contact"
+                  href="#final-cta"
                   className={buttonVariants({
                     variant: "primary",
                     size: "md",
@@ -379,7 +379,7 @@ export function PortfolioSection() {
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
-                  href="/services"
+                  href="#services-heading"
                   className={buttonVariants({
                     variant: "outline",
                     size: "md",

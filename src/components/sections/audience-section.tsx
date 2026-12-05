@@ -56,7 +56,7 @@ export function AudienceSection() {
         <div className="flex flex-col gap-grid-lg">
           <div className="grid gap-grid-lg lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-current"
@@ -93,7 +93,7 @@ export function AudienceSection() {
                 className="group flex h-full flex-col border border-border-strong bg-surface-muted/80 p-6 transition-ui hover:border-amethyst/50 hover:bg-background hover:shadow-subtle sm:p-8"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-label font-semibold tracking-[0.2em] text-bright-purple">
+                  <span className="text-label font-semibold tracking-[0.2em] text-amethyst">
                     {audience.number}
                   </span>
                   <span
@@ -132,7 +132,7 @@ export function AudienceSection() {
               clear direction.
             </p>
             <Link
-              href="/contact"
+              href="#final-cta"
               className={buttonVariants({
                 variant: "outline",
                 size: "md",

@@ -62,7 +62,7 @@ export function HeroSection() {
             <HeroReveal delay={0.3} className="mt-8 w-full">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/pricing"
+                  href="#pricing"
                   className={buttonVariants({
                     variant: "secondary",
                     size: "lg",
@@ -73,7 +73,7 @@ export function HeroSection() {
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
-                  href="/work"
+                  href="#work"
                   className={buttonVariants({
                     variant: "inverse",
                     size: "lg",

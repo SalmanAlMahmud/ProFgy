@@ -310,7 +310,7 @@ export function ProcessSection() {
 
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center xl:justify-end">
                 <Link
-                  href="/pricing"
+                  href="#pricing"
                   className={buttonVariants({
                     variant: "primary",
                     size: "md",
@@ -321,7 +321,7 @@ export function ProcessSection() {
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href="#final-cta"
                   className={buttonVariants({
                     variant: "inverse",
                     size: "md",

@@ -64,7 +64,7 @@ export function HeroVisual() {
               className="flex items-center justify-between border-t border-deep-amethyst/10 pt-2.5"
             >
               <span className="text-body-sm font-medium">{item}</span>
-              <span className="font-mono text-body-sm text-royal-purple/60">
+              <span className="font-heading text-body-sm tabular-nums text-royal-purple/60">
                 0{index + 1}
               </span>
             </div>

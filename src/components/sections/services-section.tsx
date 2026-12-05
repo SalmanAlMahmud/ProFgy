@@ -114,7 +114,7 @@ export function ServicesSection() {
         <div className="flex flex-col gap-grid-lg">
           <div className="grid gap-grid-lg lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-bright-purple">
+              <p className="inline-flex items-center gap-2.5 text-label font-semibold uppercase tracking-[0.18em] text-amethyst">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-current"
@@ -161,7 +161,7 @@ export function ServicesSection() {
                 )}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-label font-semibold tracking-[0.2em] text-bright-purple">
+                  <span className="text-label font-semibold tracking-[0.2em] text-amethyst">
                     {service.number}
                   </span>
                   <span
@@ -222,7 +222,7 @@ export function ServicesSection() {
             </p>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link
-                href="/pricing"
+                href="#pricing"
                 className={buttonVariants({
                   variant: "primary",
                   size: "md",
@@ -233,8 +233,8 @@ export function ServicesSection() {
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
-                href="/contact"
-                className="text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline"
+                href="#final-cta"
+                className="inline-flex min-h-10 items-center text-body-sm font-semibold text-primary underline-offset-4 transition-ui-fast hover:text-primary-hover hover:underline"
               >
                 Have a specific vision? Let&apos;s talk.
               </Link>

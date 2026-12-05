@@ -70,7 +70,7 @@ export const pricingMarkets = {
         positioning:
           "A structured starting point for building your personal brand.",
         ctaLabel: "Get Started",
-        href: "/contact?market=bangladesh&package=starter",
+        href: "#final-cta",
         deliverables: [
           "Personal brand strategy",
           "Content planning",
@@ -90,7 +90,7 @@ export const pricingMarkets = {
         positioning:
           "A more strategic and consistent approach to building your personal brand.",
         ctaLabel: "Choose Growth",
-        href: "/contact?market=bangladesh&package=growth",
+        href: "#final-cta",
         popular: true,
         deliverables: [
           "Personal brand positioning and strategy",
@@ -115,7 +115,7 @@ export const pricingMarkets = {
         positioning:
           "A comprehensive personal branding partnership for people ready to build a stronger digital presence.",
         ctaLabel: "Choose Authority",
-        href: "/contact?market=bangladesh&package=authority",
+        href: "#final-cta",
         deliverables: [
           "Complete personal brand strategy",
           "Advanced audience research",
@@ -197,7 +197,7 @@ export const pricingMarkets = {
         positioning:
           "A strategic starting point for developing a recognizable personal brand remotely.",
         ctaLabel: "Get Started",
-        href: "/contact?market=international&package=starter",
+        href: "#final-cta",
         deliverables: [
           "Personal brand strategy",
           "Content planning",
@@ -217,7 +217,7 @@ export const pricingMarkets = {
         positioning:
           "A complete remote content system for consistent personal brand development.",
         ctaLabel: "Choose Growth",
-        href: "/contact?market=international&package=growth",
+        href: "#final-cta",
         popular: true,
         deliverables: [
           "Personal brand positioning and strategy",
@@ -241,7 +241,7 @@ export const pricingMarkets = {
         positioning:
           "A premium remote personal branding partnership with deeper strategic and creative involvement.",
         ctaLabel: "Choose Authority",
-        href: "/contact?market=international&package=authority",
+        href: "#final-cta",
         deliverables: [
           "Complete personal brand strategy",
           "Advanced audience and competitor research",

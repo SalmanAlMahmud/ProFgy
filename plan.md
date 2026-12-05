@@ -1563,3 +1563,64 @@ turnaround time.
 
 - Do not build Contact, About, Services, Privacy Policy, or Terms pages.
 - Do not add social accounts or additional homepage sections.
+
+# Part 15 — Homepage Integration & Quality Audit
+
+## Objective
+
+- Audit the complete homepage without rebuilding working sections.
+- Preserve the established ProfGy visual identity, approved pricing, and business constraints.
+- Fix navigation, contrast, content consistency, metadata, and responsive defects.
+- Verify the rendered homepage at all required breakpoints.
+
+## Homepage Inventory
+
+- Navbar, Hero, Trust, Audience, Services, Process, Portfolio, Pricing, Difference, FAQ, Final CTA, Footer.
+- Actual route is `src/app/(site)/page.tsx`; footer is integrated once in `src/app/(site)/layout.tsx`.
+- No sections are missing or duplicated. Approved portfolio and testimonial arrays are intentionally empty.
+
+## Navigation and Contact Fallback
+
+- Replace nonexistent route links with existing same-page anchors.
+- Services -> `#services-heading`; Process -> `#process`; Work -> `#work`; Pricing -> `#pricing`.
+- Rename About to Why ProfGy and link to `#difference`.
+- Rename the primary nav CTA to Start Your Brand and link to `#final-cta`.
+- Point all contact CTAs and pricing package CTAs to `#final-cta`.
+- Final CTA primary action links to `#process` as See How We Work; secondary links to `#pricing`.
+- Report the absence of a real contact destination as a remaining business requirement.
+
+## Design and Accessibility
+
+- Replace `text-bright-purple` text labels on light backgrounds with `text-amethyst` to meet contrast requirements.
+- Keep bright purple on dark backgrounds and in the footer.
+- Fix "The Prof Gy difference" to "The ProfGy difference".
+- Increase tap height for standalone text links.
+- Replace the hero visual's mono font with the established heading font and tabular numerals.
+- Preserve focus-visible styles, reduced-motion behavior, semantic structure, and decorative aria-hidden treatment.
+
+## SEO
+
+- Update the site title to "ProfGy — Build Your Personal Brand. Own Your Influence."
+- Update the description to the approved service summary.
+- Add Open Graph title, description, type, and site name.
+- Do not add a canonical URL or domain without approved information.
+
+## Files
+
+- Modify `src/config/navigation.ts`, `src/config/site.ts`, `src/config/pricing.ts`, and `src/app/layout.tsx`.
+- Modify Hero, Audience, Services, Process, Portfolio, Pricing, Testimonials, FAQ, Final CTA, Trust, and Hero Visual components.
+- Do not modify the footer unless browser testing finds a defect.
+
+## Validation
+
+- Run `pnpm.cmd run lint`, `pnpm.cmd exec tsc --noEmit`, and `pnpm.cmd run build`.
+- Verify all internal links resolve to `/` or existing anchor IDs.
+- Test desktop and mobile navigation, pricing market selector, FAQ accordion, buttons, focus, and reduced motion.
+- Inspect rendered pages at 1920, 1440, 1280, 1024, 768, 390, and 375.
+- Check console errors, hydration warnings, metadata, heading structure, overflow, clipping, and tap targets.
+
+## Scope Boundaries
+
+- Do not build Contact, About, Services, Privacy Policy, or Terms pages.
+- Do not invent contact details, testimonials, client work, metrics, ratings, awards, or results.
+- Do not change approved pricing or add unrelated dependencies.
